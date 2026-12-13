@@ -1,9 +1,10 @@
 {
   "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
-  "contract_version": "1.3.0",
+  "contract_version": "1.4.0",
   "name": "rasa.tenant.core",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "kind": "core",
+  "nature": "brain",
   "aliases": [
     "tenant-core"
   ],
@@ -28,7 +29,8 @@
       "role": "tenant",
       "subject": "being the tenant (the orchestrator): installing + coordinating modules and registering domains",
       "goal": "bring being the tenant (the orchestrator): installing + coordinating modules and registering domains into a project as an installable RasaOS tenant"
-    }
+    },
+    "corpora": []
   },
   "element": {
     "description": "Files mirrored into the install target per canon ELEMENT_CONTRACT.md §7. v1.0.0 ships all of these as opt-in scaffold — registered for check-manifest coverage but not installed automatically. Forks change policies as they populate content/, OR delete entries entirely for structure-shaped orchestrators that don't install at all.",

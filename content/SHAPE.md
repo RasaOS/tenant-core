@@ -367,3 +367,18 @@ git remote set-url origin git@github.com:<your-org>/orchestrator-<yourname>.git
 - `~/rAI/rasa-os/elements/orchestrator-firm/` — Pattern 1 stub (domain-shaped, future legal-firm orchestrator)
 - `~/rAI/rasa-os/elements/orchestrator-company/` — Pattern 1 stub (domain-shaped, future company orchestrator)
 - `~/rAI/rasa-os/elements/domain-core/content/SHAPE.md` — parallel shape document for the `domain` kind
+
+## Corpora — data the brain uses (SA-038)
+
+A tenant brain is corpus-ready. Keep what *teaches* the brain inline (rules,
+framework, vocabulary, a few key references). Put data in a corpus when it is
+large (about 100+ files or 10+ MB), tabular or queried (SQL, vector), grows on
+its own, has its own provenance, or is shared by several brains. Blending is
+fine: a short inline digest can cite corpus entries as `corpus:<name>/<entry-id>`.
+
+- Declare each corpus the brain uses in `rasa.json` → `rasa.corpora`:
+  `{ "name": "<corpus>", "purpose": "<what for>" }`. The slot ships empty (`[]`).
+  `rasa new corpus <name>` adds an entry for you.
+- The data ships as its own `rasa.corpus.<name>` Element (`corpus.json` + stores).
+  In a project, `rasa corpus path <name> <store>` finds it. Never hard-code the path.
+- Full rules: `.rasa/rules/corpus-rules.md` (shipped by `rasa.core` ≥ 0.6.0).
